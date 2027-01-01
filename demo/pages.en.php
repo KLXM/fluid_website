@@ -1967,6 +1967,25 @@ SVG embedded as vector graphics, e.g. maps from klxm/maps
 Register custom fonts from TrueType files',
     'Voraussetzungen: REDAXO 6, PHP 8.5 mit dom und mbstring (gd für Rasterbilder)' => 'Requirements: REDAXO 6, PHP 8.5 with dom and mbstring (gd for raster images)',
     'Beispiel-PDF mit SVG-Karten: Anfahrt zum Dom' => 'Sample PDF with SVG maps: directions to the cathedral',
+    'Barrierefreiheit prüfen und beheben: Regeln mit Kontext nach WCAG 2.2, axe-core auf der Website, Bericht je Website und Konsole für CI.' => 'Check and fix accessibility: context-aware rules based on WCAG 2.2, axe-core on the website, a report per website and a console command for CI.',
+    'Barrierefreiheit prüfen, verstehen und beheben – im Backend, auf der Website und in der CI.' => 'Check, understand and fix accessibility – in the backend, on the website and in CI.',
+    'Was a11y kann' => 'What a11y does',
+    '<p>Prüft eine REDAXO-6-Website nach WCAG 2.2, der Grundlage von EN 301 549, BITV 2.0 und BFSG. Die Regeln kennen den Zusammenhang: Ein Bild neben Linktext soll dekorativ sein, ein Bild als einziger Linkinhalt muss das Ziel nennen. Läuft mit und ohne REDAXO fluid.</p>' => '<p>Checks a REDAXO 6 website against WCAG 2.2, the basis of EN 301 549, the German BITV 2.0 and BFSG. The rules know the context: an image next to link text should be decorative, an image that is the only content of a link must name the target. Works with and without REDAXO fluid.</p>',
+    '34 Regeln mit Kontext, jede mit Erfolgskriterium und W3C-Technik
+Bericht je Website und Sprache: Wert, häufigste Probleme, schwächste Seiten
+Prüf-Ansicht auf der Website mit axe-core (Kontraste, ARIA, Zielgrößen)
+Alternativtext oder „dekorativ“ direkt aus dem Befund in den Medienpool
+Korrekturen bei der Ausgabe, einzeln einschaltbar
+Konsole für CI: a11y:check mit JSON und Exit-Code' => '34 context-aware rules, each with success criterion and W3C technique
+Report per website and language: score, top problems, weakest pages
+Check view on the website with axe-core (contrast, ARIA, target size)
+Alt text or “decorative” straight from the finding into the media pool
+Fixes at output, switched on one by one
+Console for CI: a11y:check with JSON and exit code',
+    'Übersicht im Backend' => 'Overview in the backend',
+    'Befunde einer Seite mit Korrektur' => 'Findings of a page with fixes',
+    'Prüf-Ansicht auf der Website' => 'Check view on the website',
+    'Voraussetzungen: REDAXO 6, PHP 8.5 mit dom, optional meta_extras (Korrekturen im Medienpool)' => 'Requirements: REDAXO 6, PHP 8.5 with dom, optionally meta_extras (fixes in the media pool)',
     'Was quickbar kann' => 'What quickbar does',
     '<p>Der Nachfolger von quick_navigation für REDAXO 6. Eine Befehlspalette mit Live-Suche über Backend-Seiten, Struktur, Medien, YForm-Datensätze und Benutzer, dazu Befehle, Favoriten und ein Strukturbaum in der Kopfleiste. Gezeigt wird immer nur, was der angemeldete Benutzer öffnen darf.</p>' => '<p>The successor of quick_navigation for REDAXO 6. A command palette with live search across backend pages, structure, media, YForm records and users, plus commands, favorites and a structure tree in the top bar. It only ever shows what the logged-in user may open.</p>',
     'Palette mit ⌘K/Strg+K: Treffer nach Quelle gruppiert, Kürzel wie m: oder a:
