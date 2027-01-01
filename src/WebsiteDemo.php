@@ -15,6 +15,8 @@ final class WebsiteDemo
     /** Title and alt text of the images in demo/media */
     private const array MEDIA_TEXTS = [
         'fluid-handbuch-tutorials.jpg' => ['Handbuch von REDAXO fluid', 'Übersicht des Handbuchs auf fluid.klxm.de mit der Überschrift „Das Handbuch.“ und dem Abschnitt „Loslegen“'],
+        'fluid-tiptap-seite.jpg' => ['Text direkt auf der Seite bearbeiten', 'Bearbeiten auf der Website: Über dem Absatz „Mit oder ohne Kit“ schwebt die Werkzeugleiste von TipTap mit Formaten, Fett, Kursiv, Links und Listen; oben die Leiste von REDAXO fluid mit Speichern und Veröffentlichen'],
+        'fluid-tiptap-seitenleiste.jpg' => ['Seitenleiste mit den Feldern eines Elements', 'Bearbeiten auf der Website: Links das Element „Merkmale / Leistungen“ mit drei Karten, rechts die Seitenleiste mit den Reitern Inhalt, Darstellung und Abschnitt und Feldern wie Dachzeile und Überschrift'],
         'fluid-website.jpg' => ['Startseite von REDAXO fluid', 'Startseite von REDAXO fluid: große Überschrift „Bearbeiten. Direkt auf der Seite.“, darunter die Knöpfe „So funktioniert’s“ und „Auf GitHub“, rechts eine orange Tropfenform'],
         'fluid-bearbeiten-datensatz.jpg' => ['Blöcke in einem Datensatz', 'Projekt-Detailseite im Bearbeiten-Modus: Block „Kennzahlen“ gewählt, rechts die Seitenleiste mit seinen Feldern'],
         'fluid-formular-schritte.jpg' => ['Formular in Schritten', 'Anmeldeformular mit drei Schritten: Kontakt, Teilnahme, Abschluss'],
