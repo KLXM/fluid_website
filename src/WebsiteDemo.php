@@ -15,7 +15,7 @@ final class WebsiteDemo
     /** Title and alt text of the images in demo/media */
     private const array MEDIA_TEXTS = [
         'fluid-handbuch-tutorials.jpg' => ['Handbuch von REDAXO fluid', 'Übersicht des Handbuchs auf fluid.klxm.de mit der Überschrift „Das Handbuch.“ und dem Abschnitt „Loslegen“'],
-        'fluid-website.jpg' => ['Startseite der Demo', 'Startseite der fluid-Demo mit blauem Kopf und großer Überschrift „REDAXO im Frontend, einfach.“'],
+        'fluid-website.jpg' => ['Startseite von REDAXO fluid', 'Startseite von REDAXO fluid: große Überschrift „Bearbeiten. Direkt auf der Seite.“, darunter die Knöpfe „So funktioniert’s“ und „Auf GitHub“, rechts eine orange Tropfenform'],
         'fluid-bearbeiten-datensatz.jpg' => ['Blöcke in einem Datensatz', 'Projekt-Detailseite im Bearbeiten-Modus: Block „Kennzahlen“ gewählt, rechts die Seitenleiste mit seinen Feldern'],
         'fluid-formular-schritte.jpg' => ['Formular in Schritten', 'Anmeldeformular mit drei Schritten: Kontakt, Teilnahme, Abschluss'],
         'fluid-blog.jpg' => ['Blog-Übersicht', 'Blog-Übersicht mit großem Aufmacher, Schlagworten und Beitragskarten'],
