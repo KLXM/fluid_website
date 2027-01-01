@@ -17,7 +17,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * start language) – routes keeps the old addresses as 301 redirects. Idempotent. New pages and texts come from
  * `fluid:demo --set=website --page=…` (run that first for „plus“ and „Erweitern“).
  */
-#[AsCommand(name: 'fluid-website:restructure', description: 'Menu of fluid.klxm.de: fluid · plus · REDAXO 6 · News (moves existing pages)')]
+#[AsCommand(name: 'fluid-website:restructure', description: 'Menu of fluid.klxm.de: fluid · plus · Docs · REDAXO 6 (moves existing pages)')]
 final class RestructureCommand extends AbstractCommand
 {
     /** title => new parent title (null = top level) */
@@ -29,11 +29,15 @@ final class RestructureCommand extends AbstractCommand
 
     /** order per level: parent title => list of titles */
     private const array ORDER = [
-        '' => ['fluid', 'plus', 'Erste Schritte', 'Handbuch', 'Tutorials', 'REDAXO 6', 'KLXM AddOns', 'News'],
+        '' => ['fluid', 'plus', 'Doku', 'REDAXO 6', 'News'],
+        'Doku' => ['Handbuch', 'Tutorials'],
         'fluid' => ['Bearbeiten', 'Native Module', 'fluid-Projekt', 'Eigenes Kit', 'Erweitern'],
         'plus' => ['Elemente', 'Abschnitte & Spalten', 'Diagramme', 'Video', 'Adressen', 'Daten'],
         'Daten' => ['Presse', 'Projekte'],
     ];
+
+    /** menu items that stay online but leave the main menu (at most four items; News is linked from start page and footer) */
+    private const array HIDDEN = ['News'];
 
     /** fill-in posts without relation to the product: offline (not deleted) */
     private const array OFFLINE = ['Rückblick: Sommerfest'];
@@ -70,6 +74,14 @@ final class RestructureCommand extends AbstractCommand
                 }
             }
         }
+        foreach (self::HIDDEN as $title) {
+            if (null !== ($id = $find($title)) && null !== Category::get($id)) {
+                foreach (Language::getAll() as $l) {
+                    CategoryHandler::edit($id, $l->id, [], ['nav_hidden' => true]);
+                }
+                $io->note($title . ' hidden from the menu');
+            }
+        }
         foreach (self::OFFLINE as $title) {
             if (null !== ($id = $find($title))) {
                 foreach (Language::getAll() as $l) {
@@ -78,7 +90,7 @@ final class RestructureCommand extends AbstractCommand
                 $io->note($title . ' offline');
             }
         }
-        $io->success('Menu: ' . implode(' · ', self::ORDER['']) . '.');
+        $io->success('Menu: ' . implode(' · ', array_diff(self::ORDER[''], self::HIDDEN)) . '.');
 
         return self::SUCCESS;
     }
