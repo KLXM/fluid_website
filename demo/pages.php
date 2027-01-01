@@ -699,7 +699,7 @@ $code = [
         php bin/console migrate
         CODE,
     'fdemo' => <<<'CODE'
-        # Start-Website: eine kleine übliche Website (nur in einer leeren Installation)
+        # fluid starter: eine kleine übliche Website (nur in einer leeren Installation)
         composer require klxm/fluid_starter:1.x-dev
         php bin/console migrate
         php bin/console fluid:demo --set=starter
