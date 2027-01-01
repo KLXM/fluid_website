@@ -251,13 +251,132 @@ return [
 
         'eigenes-kit-bauen' => [
             'title' => 'Building your own kit', 'icon' => 'cube', 'group' => 'entwicklung',
-            'lead' => 'Your own design with your own CSS framework: from a kit that only changes colors to a kit with its own elements.',
+            'lead' => 'From the kit class through your own views, CSS, design editor, fonts and text formats to a standalone kit with its own elements – step by step with code.',
             'tutorials' => ['ein-eigenes-kit'],
             'sections' => [
-                ['h' => 'What a kit is', 'text' => '<p>A kit provides elements, views, CSS, design settings and the template. It is a class with <code>#[AsFluidKit]</code>; you don’t have to write any methods. Next to it is <code>kit.php</code> with the design editor settings and the text formats. A kit can inherit from the “NativeCSS” kit (<code>parent: \'native\'</code>) and replace only CSS, views or the template – or be completely independent like the Bulma example kit.</p>'],
-                ['code' => [['Terminal', 'bash', "php bin/console fluid:kit:create nature --label=\"Nature\" --view=hero,cards --template"]], 'h' => 'Creating the scaffold', 'intro' => 'Creates src/Kit/Nature/: kit class, kit.php, assets/css/kit.css, the hero and cards views and a template. Without --parent, the kit inherits from “native”.'],
-                ['code' => [['src/Kit/GaertnereiKit.php', 'php', "#[AsFluidKit('gaertnerei', 'Gärtnerei')]\nfinal class GaertnereiKit extends Kit {}"]], 'h' => 'The smallest kit', 'intro' => 'An empty class and a kit.php with colors for the design editor – a kit without its own elements needs nothing more.'],
-                ['h' => 'Selection and distribution', 'text' => '<ul><li>Admins choose the kit under ⋯ → Website → Kit. The content is kept when switching.</li><li>A different kit per domain: via the <code>FLUID_KIT</code> extension point.</li><li>As a Composer package, a kit must be an AddOn (<code>"type": "redaxo-addon"</code>) so that REDAXO finds it.</li></ul><p>The complete example with twelve elements and the guide “Your own kit in eight steps”: <a href="https://bulma.fluid.klxm.de/">bulma.fluid.klxm.de</a>, code on <a href="https://github.com/KLXM/fluid_kit_bulma">GitHub</a>. More on the kit system: <a href="/eigenes-kit">Your own kit</a>.</p>'],
+                ['h' => 'What a kit is', 'text' => '<p>A kit decides how the whole website looks: page frame with header, menu and footer, CSS, the output of every element, the options in the design editor, the text formats in the editor and the fonts. Technically it is a class with <code>#[AsFluidKit]</code> plus a folder of files – usually you don’t write any methods.</p><p><strong>Content belongs to no kit.</strong> Elements such as <code>fluid.hero</code> or <code>fluid.cards</code> only store their data; the selected kit renders them. Switch the kit and every page stays, in the new look.</p>'],
+                ['h' => 'Three ways to your own kit', 'text' => '<dl><dt>Derived kit (<code>parent: \'native\'</code>)</dt><dd>The usual way with fluid plus: your kit inherits everything from the “NativeCSS” kit and only brings what it changes – its own CSS, single views, a different template. All elements are there right away, and fluid plus updates arrive too.</dd><dt>Standalone kit</dt><dd>Your own CSS framework, your own elements, your own page frame – without a parent kit. That is how the Bulma example kit is built; it only needs REDAXO fluid, not fluid plus.</dd><dt>Design only, for your own template</dt><dd>Without fluid plus and without elements: an empty kit class with <code>kit.php</code>, so the design editor changes colours and shapes of your existing template.</dd></dl>'],
+                ['code' => [['Terminal', 'bash', 'php bin/console fluid:kit:create nature --label="Nature" --view=hero,cards --template']], 'h' => 'Step 1: create the skeleton', 'intro' => 'Creates src/Kit/Nature/ in the project. Without --parent the kit inherits from “native”. --view copies the named views for you to adapt, --template copies the page frame.'],
+                ['h' => 'What’s in the folder', 'text' => '<dl><dt><code>NatureKit.php</code></dt><dd>The registration: key, name and parent kit.</dd><dt><code>kit.php</code></dt><dd>The definition – only what differs from the parent kit.</dd><dt><code>assets/css/kit.css</code></dt><dd>Your CSS, loaded after the parent kit’s.</dd><dt><code>views/hero.php</code>, <code>views/cards.php</code></dt><dd>Copied output of single elements.</dd><dt><code>template.view.php</code></dt><dd>The copied page frame (header, menu, footer).</dd></dl><p>Every file in the kit folder replaces the parent kit’s file of the same name; anything missing comes from there. Delete a copied view and the kit uses the parent’s again.</p>'],
+                ['code' => [['src/Kit/Nature/NatureKit.php', 'php', <<<'PHP'
+<?php
+
+namespace Project\Kit\Nature;
+
+use Klxm\Fluid\AsFluidKit;
+use Klxm\Fluid\Kit;
+
+#[AsFluidKit('nature', 'Nature', parent: 'native')]
+final class NatureKit extends Kit {}
+PHP]], 'h' => 'Step 2: the kit class', 'intro' => 'Key (lower case, no spaces), name in the selection and the parent kit. After adding a class, run php bin/console cache:clear once.'],
+                ['code' => [['src/Kit/Nature/kit.php', 'php', <<<'PHP'
+<?php
+
+return [
+    'label' => 'Nature',
+    'css' => ['css/kit.css'],                          // stylesheets on every page (appended)
+    'backgrounds' => ['sand' => 'Sand'],               // new section background, CSS class bg-sand
+    'assets' => ['css/b-gallery.css' => ['gallery']],  // CSS only on pages with a gallery
+    'blocks' => [
+        'hero' => ['variants' => ['leaf' => 'With leaf']],  // new variant of the hero
+    ],
+    'design' => $parent['design'],                     // style editor of the parent kit
+];
+PHP]], 'h' => 'Step 3: kit.php – only the differences', 'intro' => '$parent holds the parent kit’s definition. backgrounds and assets are merged per key, css is appended, text is merged per group, everything else is replaced. Under blocks, variants are merged and fields appended.'],
+                ['code' => [['src/Kit/Nature/views/hero.php', 'php', <<<'PHP'
+<?php
+/** @var Klxm\Fluid\Block $b  @var array $d */
+$leaf = 'leaf' === $b->variant();
+?>
+<div class="wrap nature-hero<?= $leaf ? ' nature-hero--leaf' : '' ?>">
+  <h1<?= $b->edit('title') ?>><?= e($d['title'] ?? '') ?></h1>
+  <?php if ('' !== ($d['text'] ?? '') || is_editing()): ?>
+    <p<?= $b->edit('text', 'lines') ?>><?= nl2br(e($d['text'] ?? ''), false) ?></p>
+  <?php endif ?>
+</div>
+PHP]], 'h' => 'Step 4: replace an output', 'intro' => 'A view gets the element as $b and its data as $d. $b->edit(\'field\') makes the text editable on the page, $b->variant() returns the chosen variant – here the new “Mit Blatt” variant from kit.php. An element’s fields are defined in its class (fluid plus: kits/native/src/Module/).'],
+                ['h' => 'Step 5: CSS and files', 'text' => '<ul><li><code>assets/css/kit.css</code> loads on every page, after the parent kit’s CSS – your rules win without <code>!important</code>.</li><li>CSS that only one element needs belongs under <code>assets</code> in <code>kit.php</code>: it only loads on pages that use the element.</li><li>A file with the same name as in the parent kit (e.g. <code>assets/css/b-cards.css</code>) replaces that file.</li><li>REDAXO fluid publishes the files to <code>assets/fluid-kits/nature/</code> – completely on <code>php bin/console migrate</code>, otherwise per file as soon as it changes. Relative paths in the CSS point to the kit’s <code>assets</code> folder.</li><li>No <code>style</code> attributes and no inline JavaScript in the HTML: the website runs with a Content Security Policy.</li></ul>'],
+                ['code' => [['src/Kit/Nature/kit.php', 'php', <<<'PHP'
+'design' => ['groups' => [
+    ['id' => 'colours', 'label' => 'Colours', 'tokens' => [
+        ['name' => 'accent', 'label' => 'Accent', 'type' => 'color', 'var' => '--accent', 'default' => '#2f6b3b'],
+        ['name' => 'radius', 'label' => 'Corners', 'type' => 'range', 'var' => '--radius', 'min' => 0, 'max' => 2, 'step' => 0.125, 'default' => 0.5, 'unit' => 'rem'],
+        ['name' => 'scheme', 'label' => 'Colour scheme', 'type' => 'choice', 'class' => 'theme-{value}', 'default' => 'auto',
+            'options' => ['auto' => 'Automatic', 'light' => 'Light', 'dark' => 'Dark']],
+    ]],
+]],
+PHP], ['assets/css/kit.css', 'css', <<<'CSS'
+.nature-hero { border-radius: var(--radius); }
+.nature-hero h1 { color: var(--accent); }
+CSS]], 'h' => 'Step 6: the design editor', 'intro' => 'Every value in the design editor is a token: colour, slider, choice or font. It ends up on the page as a CSS variable (var) or class (class), and your CSS uses it. Each kit stores its own design values; as long as your kit has none, it takes over the parent kit’s.'],
+                ['code' => [['src/Kit/Nature/design.php', 'php', <<<'PHP'
+'fonts' => [
+    'fraunces' => ['label' => 'Fraunces', 'stack' => 'Fraunces,ui-serif,Georgia,serif', 'fontsource' => 'fraunces'],
+    'lato' => ['label' => 'Lato', 'stack' => 'Lato,ui-sans-serif,sans-serif', 'fontsource' => 'lato',
+        'variable' => false, 'weights' => [300, 400, 700]],
+],
+PHP]], 'h' => 'Step 7: fonts', 'intro' => 'Kits don’t ship font files. They name their fonts, and klxm/fonts fetches them once from the catalogue on php bin/console migrate and then serves them from your own domain. Until then, stack applies. In the design editor they are chosen through tokens of type font.'],
+                ['code' => [['src/Kit/Nature/kit.php', 'php', <<<'PHP'
+'text' => [
+    'paragraphs' => ['t-quote' => 'Large quote'],
+    'headings' => ['h-line' => 'With line'],
+    'colors' => ['c-brand' => ['label' => 'Brand colour', 'swatch' => 'accent']],
+    'lists' => ['list-steps' => ['label' => 'Steps', 'list' => 'ol']],
+    'links' => ['button' => 'Button'],
+    'design' => ['font_head' => 'Like headings'],
+],
+PHP]], 'h' => 'Step 8: text formats in the editor', 'intro' => 'What editors can apply in text comes with the kit, matching its CSS: paragraph, heading, colour, list and link formats as class => label. Under design, fonts and colours of the design editor become text formats. The output keeps only these classes.'],
+                ['h' => 'Standalone: a kit with its own elements', 'text' => '<p>Without a parent kit, the kit brings everything itself. The kit class says where its files are (<code>path()</code>) and builds the page head (<code>head()</code>) with the helpers <code>titleTags()</code>, <code>stylesheets()</code> and <code>script()</code>. Every element is a module like any other: fields as properties, <code>output()</code> for the HTML – and <code>kit()</code> says which kit it belongs to. The page frame is an ordinary template with <code>#[AsTemplate]</code>.</p>'],
+                ['code' => [['src/Module/Notice.php', 'php', <<<'PHP'
+#[AsModule('nature.notice', 'Notice')]
+#[AsFluidBlock(icon: 'info', group: 'Content', nestable: true)]
+final class Notice extends BlockModule
+{
+    #[Text('Heading')]
+    public string $title = '';
+
+    #[Textarea('Text')]
+    public string $text = '';
+
+    public static function kit(): Kit
+    {
+        return NatureKit::instance();
+    }
+
+    public function output(): string
+    {
+        return '<aside class="notice"><h3' . $this->edit('title') . '>' . escape($this->title) . '</h3>'
+            . '<p' . $this->edit('text', 'lines') . '>' . nl2br(escape($this->text), false) . '</p></aside>';
+    }
+}
+PHP]], 'h' => 'Your own element', 'intro' => 'This is what an element in a standalone kit looks like. The key carries the kit’s key (nature.notice), nestable: true allows the element in columns. The Bulma example kit has twelve commented elements to learn from.'],
+                ['code' => [['template.view.php', 'php', <<<'PHP'
+<!DOCTYPE html>
+<html lang="de" <?= KitHead::htmlAttributes() ?>>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?= KitHead::render() ?>
+</head>
+<body>
+    <main id="main"><?= $content->renderContent() ?></main>
+</body>
+</html>
+PHP]], 'h' => 'The page frame', 'intro' => 'Two lines are enough: KitHead::render() writes the title, SEO data, the kit’s styles and only the CSS of elements the page actually uses. KitHead::htmlAttributes() puts the design’s classes on <html>. No <title> of your own. Build the menu with klxm/nav, for example.'],
+                ['h' => 'Select, per domain, distribute', 'text' => '<ul><li><strong>Select:</strong> as soon as there is more than one kit, admins pick it on the website under ⋯ → Website → Kit. Content stays.</li><li><strong>Check:</strong> select the kit, look at a few pages – light and dark, on a phone – and click every changed element once in edit mode.</li><li><strong>Per domain:</strong> the <code>FLUID_KIT</code> extension point picks the kit per request.</li><li><strong>For several projects:</strong> a kit as a Composer package must be an add-on (<code>"type": "redaxo-addon"</code> with an add-on class). REDAXO only looks for attribute classes in the project and in active add-ons.</li></ul>'],
+                ['code' => [['src/Project.php', 'php', <<<'PHP'
+Extension::register('FLUID_KIT', static fn (ExtensionPoint $ep) =>
+    'shop.example.org' === Request::server('HTTP_HOST', 'string', '') ? 'nature' : $ep->subject);
+PHP], ['composer.json', 'json', <<<'JSON'
+{
+    "name": "acme/fluid-kit-nature",
+    "type": "redaxo-addon",
+    "require": { "klxm/fluid": "^1.0@beta" },
+    "autoload": { "psr-4": { "Acme\\FluidKitNature\\": "src/" } },
+    "extra": { "redaxo": { "addon-class": "Acme\\FluidKitNature\\NatureAddon" } }
+}
+JSON]], 'h' => 'Kit per domain and as a package', 'intro' => 'Top: a different kit for a second domain. Bottom: the kit as its own add-on; NatureAddon is an empty add-on class, the kit class, kit.php, views/ and assets/ sit next to it in src/.'],
+                ['note' => '<ul><li><strong>Kit doesn’t show up in the selection:</strong> run <code>php bin/console cache:clear</code> after adding a class; as a package it must be an active add-on.</li><li><strong>CSS doesn’t arrive:</strong> <code>php bin/console migrate</code> publishes the files; give the path in <code>kit.php</code> without <code>assets/</code> (<code>css/kit.css</code>).</li><li><strong>Design editor changes nothing:</strong> the CSS must use the token’s variable (<code>var(--accent)</code>).</li><li><strong>Text not editable:</strong> the view lacks <code>$b-&gt;edit(\'field\')</code> on the HTML element.</li><li><strong>Formatting disappears:</strong> the output keeps only classes from <code>text</code> in <code>kit.php</code>.</li></ul><p>The complete example with twelve elements: <a href="https://bulma.fluid.klxm.de/">bulma.fluid.klxm.de</a>, code on <a href="https://github.com/KLXM/fluid_kit_bulma">GitHub</a>. More on the kit system: <a href="/eigenes-kit">Own kit</a>.</p>', 'h' => 'Pitfalls'],
             ],
         ],
 
