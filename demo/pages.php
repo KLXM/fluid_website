@@ -1897,6 +1897,7 @@ Auch für Projekte ohne fluid',
                         ['icon' => 'puzzle-piece', 'title' => 'Native Module', 'text' => 'Gewöhnliche Module auf der Website pflegen – in der Seitenleiste von fluid.', 'link_label' => 'Ausprobieren', 'link' => '/native-module'],
                         ['icon' => 'list-checks', 'title' => 'YForm', 'text' => 'Tabellen als Klassen im Projekt und Daten mit wenigen Zeilen abfragen.', 'link_label' => 'Lesen', 'link' => '/yform'],
                         ['icon' => 'tree-structure', 'title' => 'Navigation', 'text' => 'Menü, Brotkrumen und strukturierte Daten – mit nav.', 'link_label' => 'Lesen', 'link' => '/navigation'],
+                        ['icon' => 'package', 'title' => 'KLXM AddOns', 'text' => 'Neunzehn AddOns für REDAXO 6 aus einer Hand – fluid, Editor, Medien, Adressen, Karten und mehr.', 'link_label' => 'Ansehen', 'link' => '/klxm-addons'],
                     ],
                 ]],
                 $cta('r6'),
@@ -2292,7 +2293,7 @@ vollständig: Module, Templates, Schema'],
 
         // ------------------------------------------------------------------ KLXM AddOns: overview and one page per addon
         [
-            'slug' => 'klxm-addons', 'title' => 'KLXM AddOns', 'menu' => true,
+            'slug' => 'klxm-addons', 'title' => 'KLXM AddOns', 'menu' => true, 'parent' => 'redaxo-6',
             'blocks' => [
                 ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'Open Source · MIT', 'title' => 'KLXM AddOns für REDAXO 6', 'text' => 'Neunzehn AddOns aus einer Hand: fluid und alles, was eine Website braucht. Die meisten laufen in jedem REDAXO-6-Projekt – auch ohne fluid.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '', 'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht noch, die AddOns sind Betas. Installation mit Composer, Quellcode und Doku auf GitHub, alles unter MIT-Lizenz.</p><p>Diese Website läuft selbst mit ihnen – vieles, was hier zu sehen ist, lässt sich nach „Demo starten“ gleich ausprobieren.</p>']],

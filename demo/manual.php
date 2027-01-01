@@ -37,6 +37,14 @@ return (static function (): array {
         'all_tutorials' => 'Alle Tutorials',
         'to_handbook' => 'Zum Handbuch',
         'gut' => 'Gut zu wissen',
+        'docs' => 'Doku',
+        'docs_eyebrow' => 'Lernen',
+        'docs_title' => 'Handbuch und Tutorials',
+        'docs_lead' => 'Alles zum Lernen an einem Ort: das Handbuch zum Nachschlagen und Tutorials zum Nachmachen – auf Deutsch und Englisch.',
+        'docs_start' => 'Neu hier?',
+        'docs_start_title' => 'Erste Schritte',
+        'docs_start_text' => 'In 15 Minuten von null zur eigenen Website.',
+        'start' => 'Loslegen',
     ];
 
     $code = static fn (array $items, string $title, string $intro): array => ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => $title, 'intro' => $intro, 'note' => '',
@@ -62,6 +70,17 @@ return (static function (): array {
         $chapters = $hb['chapters'];
         $tutorials = $tut['tutorials'];
 
+        // docs overview: handbook and tutorials (main menu item, both are subpages)
+        $pages[] = ['slug' => 'doku', 'title' => $L['docs'], 'menu' => true, 'blocks' => [
+            ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'compact', 'eyebrow' => $L['docs_eyebrow'], 'title' => $L['docs_title'], 'text' => $L['docs_lead']]],
+            ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'size' => 'm', 'items' => [
+                ['icon' => 'book-open', 'title' => $L['handbook'], 'text' => $hb['lead'], 'link_label' => $L['open'], 'link' => '/handbuch'],
+                ['icon' => 'graduation-cap', 'title' => $L['tutorials'], 'text' => $tut['lead'], 'link_label' => $L['open'], 'link' => '/tutorials'],
+            ]]],
+            ['type' => 'cta', 'tunes' => ['background' => 'accent'], 'data' => ['variant' => 'band', 'eyebrow' => $L['docs_start'], 'title' => $L['docs_start_title'], 'text' => $L['docs_start_text'],
+                'button_label' => $L['start'], 'button_link' => '/erste-schritte', 'button2_label' => $L['all_tutorials'], 'button2_link' => '/tutorials']],
+        ]];
+
         // handbook overview: one cards block per group
         $blocks = [['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'compact', 'eyebrow' => $hb['eyebrow'], 'title' => $hb['title'], 'text' => $hb['lead']]]];
         foreach ($hb['groups'] as $gKey => $group) {
@@ -75,7 +94,7 @@ return (static function (): array {
         }
         $blocks[] = ['type' => 'cta', 'tunes' => ['background' => 'accent'], 'data' => ['variant' => 'band', 'eyebrow' => $L['tutorials'], 'title' => $hb['cta_title'], 'text' => $hb['cta_text'],
             'button_label' => $L['all_tutorials'], 'button_link' => '/tutorials', 'button2_label' => $hb['cta_button2'], 'button2_link' => '/einstieg']];
-        $pages[] = ['slug' => 'handbuch', 'title' => $L['handbook'], 'menu' => true, 'blocks' => $blocks];
+        $pages[] = ['slug' => 'handbuch', 'title' => $L['handbook'], 'menu' => true, 'parent' => 'doku', 'blocks' => $blocks];
 
         // chapters
         $slugs = array_keys($chapters);
@@ -110,7 +129,7 @@ return (static function (): array {
         }
         $blocks[] = ['type' => 'cta', 'tunes' => ['background' => 'accent'], 'data' => ['variant' => 'band', 'eyebrow' => $L['handbook'], 'title' => $tut['cta_title'], 'text' => $tut['cta_text'],
             'button_label' => $L['to_handbook'], 'button_link' => '/handbuch', 'button2_label' => $tut['cta_button2'], 'button2_link' => '/einstieg']];
-        $pages[] = ['slug' => 'tutorials', 'title' => $L['tutorials'], 'menu' => true, 'blocks' => $blocks];
+        $pages[] = ['slug' => 'tutorials', 'title' => $L['tutorials'], 'menu' => true, 'parent' => 'doku', 'blocks' => $blocks];
 
         // tutorial pages
         $tSlugs = array_keys($tutorials);
@@ -178,6 +197,14 @@ return (static function (): array {
         'all_tutorials' => 'All tutorials',
         'to_handbook' => 'To the manual',
         'gut' => 'Good to know',
+        'docs' => 'Docs',
+        'docs_eyebrow' => 'Learn',
+        'docs_title' => 'Manual and tutorials',
+        'docs_lead' => 'Everything for learning in one place: the manual to look things up and tutorials to follow along – in English and German.',
+        'docs_start' => 'New here?',
+        'docs_start_title' => 'Getting started',
+        'docs_start_text' => 'From zero to your own website in 15 minutes.',
+        'start' => 'Get started',
     ];
 
     // German pages for pages.php; the English build has the same structure, pages.en.php pairs the texts of both
