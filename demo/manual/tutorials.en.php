@@ -2,7 +2,7 @@
 
 /*
  * Tutorials of REDAXO fluid (English). Structure: see demo/manual.php. German: tutorials.php (same keys, same order).
- * 'top' => true: page in the top menu level instead of under “Tutorials” (Getting started).
+ * 'top' => true: page in the top menu level instead of under “Tutorials”.
  */
 
 return [
@@ -24,7 +24,7 @@ return [
         // ============================================================ Build a website
 
         'erste-schritte' => [
-            'title' => 'Getting started', 'top' => true, 'track' => 'website', 'level' => 'Beginner', 'minutes' => 15, 'icon' => 'rocket',
+            'title' => 'Getting started', 'track' => 'website', 'level' => 'Beginner', 'minutes' => 15, 'icon' => 'rocket',
             'summary' => 'From zero to your own website with fluid starter in 15 minutes – install, log in, change, publish.',
             'goal' => 'A working website with REDAXO 6 and fluid plus on your computer that you edit directly on the page.',
             'needs' => ['PHP 8.5 and MySQL 8.4 or MariaDB 10.11', 'git and a terminal', 'about 15 minutes'],
