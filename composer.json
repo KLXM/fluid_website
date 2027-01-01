@@ -1,0 +1,51 @@
+{
+    "name": "klxm/fluid_website",
+    "description": "Content of the fluid website (fluid.klxm.de): pages, images and translations – a website project, not needed for fluid itself",
+    "homepage": "https://github.com/KLXM/fluid_website",
+    "type": "redaxo-addon",
+    "license": "MIT",
+    "keywords": [
+        "redaxo",
+        "redaxo-addon",
+        "redaxo6",
+        "fluid",
+        "demo"
+    ],
+    "authors": [
+        {
+            "name": "Thomas Skerbis",
+            "homepage": "https://github.com/skerbis",
+            "role": "Lead"
+        },
+        {
+            "name": "KLXM Crossmedia GmbH",
+            "homepage": "https://klxm.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/KLXM/fluid_website/issues",
+        "source": "https://github.com/KLXM/fluid_website"
+    },
+    "require": {
+        "php": "^8.5",
+        "redaxo/core": "^6.0@dev",
+        "klxm/fluid_plus": "^1.0@dev",
+        "klxm/fluid_demo": "^1.0@dev"
+    },
+    "conflict": {
+        "klxm/fluid": "<1.0.0-beta.68"
+    },
+    "autoload": {
+        "psr-4": {
+            "Klxm\\FluidWebsite\\": "src/"
+        }
+    },
+    "extra": {
+        "redaxo": {
+            "addon-class": "Klxm\\FluidWebsite\\FluidWebsiteAddon"
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    }
+}
