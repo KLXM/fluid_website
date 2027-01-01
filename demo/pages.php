@@ -87,7 +87,7 @@ $cta = static fn (string $topic): array => match ($topic) {
     'story' => ['type' => 'cta', 'tunes' => ['background' => 'fluid'], 'data' => [
         'variant' => 'big', 'eyebrow' => 'Mitmachen',
         'title' => 'Und jetzt du.',
-        'text' => 'fluid ist frei unter MIT-Lizenz: installieren, ausprobieren, Fehler melden, mitbauen.',
+        'text' => 'REDAXO REDAXO fluid ist frei unter MIT-Lizenz: installieren, ausprobieren, Fehler melden, mitbauen.',
         'button_label' => 'fluid auf GitHub', 'button_link' => 'https://github.com/KLXM/fluid',
         'button2_label' => 'Wie Bearbeiten funktioniert', 'button2_link' => '/fluid/bearbeiten/',
     ]],
@@ -1097,7 +1097,7 @@ $compare = ['type' => 'pricing', 'data' => ['variant' => 'table', 'eyebrow' => '
 return [
     'yform' => $yform,
     // website settings (only where nothing is set yet)
-    'settings' => ['org_name' => 'REDAXO 6 Demo', 'tagline' => 'REDAXO im Frontend, einfach.', 'search_page' => '/suche'],
+    'settings' => ['org_name' => 'REDAXO fluid', 'tagline' => 'REDAXO im Frontend, einfach.', 'search_page' => '/suche'],
     'pages' => [
         // ------------------------------------------------------------------ Startseite
         [
@@ -1141,7 +1141,7 @@ Anleitung in acht Schritten', 'button_label' => 'Bulma-Kit ansehen', 'button_lin
         [
             'slug' => 'fluid', 'title' => 'fluid', 'menu' => true,
             'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'type', 'eyebrow' => 'Der Kern', 'title' => 'Bearbeiten auf der *Website.*', 'text' => 'fluid ist der Kern für REDAXO 6: Bearbeiten direkt auf der Seite – mit deinen eigenen Modulen und Templates oder mit einem Kit. Schlank, ohne YForm, erweiterbar wie der Core.', 'button_label' => 'Bearbeiten ansehen', 'button_link' => '/bearbeiten', 'button2_label' => 'GitHub', 'button2_link' => 'https://github.com/KLXM/fluid', 'points' => 'composer require klxm/fluid
+                ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'type', 'eyebrow' => 'Der Kern', 'title' => 'Bearbeiten auf der *Website.*', 'text' => 'REDAXO REDAXO fluid ist der Kern für REDAXO 6: Bearbeiten direkt auf der Seite – mit deinen eigenen Modulen und Templates oder mit einem Kit. Schlank, ohne YForm, erweiterbar wie der Core.', 'button_label' => 'Bearbeiten ansehen', 'button_link' => '/bearbeiten', 'button2_label' => 'GitHub', 'button2_link' => 'https://github.com/KLXM/fluid', 'points' => 'composer require klxm/fluid
 MIT-Lizenz
 Mit oder ohne Kit']],
                 ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '#derkern', 'title' => 'Was fluid allein kann.', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'pencil-simple', 'title' => 'Bearbeiten auf der Seite', 'text' => 'Text anklicken und ändern, Elemente einfügen, verschieben, kopieren – mit Vorschau beim Tippen.', 'link_label' => 'Mehr', 'link' => '/bearbeiten'], ['icon' => 'arrows-clockwise', 'title' => 'Arbeitsversion und Versionen', 'text' => 'Alles landet erst in der Arbeitsversion des Cores. Versionen vergleichen und zurückholen.', 'link_label' => '', 'link' => ''], ['icon' => 'shield-check', 'title' => 'Rechte wie im Backend', 'text' => 'Rollen, Kategorien und Module des Cores gelten auch auf der Website.', 'link_label' => '', 'link' => ''], ['icon' => 'tree-structure', 'title' => 'Seitenbaum und Seiteneinstellungen', 'text' => 'Seiten anlegen, verschieben, online stellen. Zusatzfelder kommen als Meta-Schemas des Cores.', 'link_label' => '', 'link' => ''], ['icon' => 'puzzle-piece', 'title' => 'Deine Module', 'text' => 'Gewöhnliche Module von REDAXO 6 laufen ohne Änderung mit – in derselben Seitenleiste.', 'link_label' => 'Mehr', 'link' => '/native-module'], ['icon' => 'paint-brush', 'title' => 'Kits', 'text' => 'Gestaltung als austauschbares Kit – oder gar keins, dann gelten deine Templates.', 'link_label' => 'Mehr', 'link' => '/eigenes-kit'], ['icon' => 'plugs-connected', 'title' => 'Erweiterbar', 'text' => 'Eigene Dialoge, Bereiche in den Seiteneinstellungen, API-Aktionen und Selbsttests – per Attribut.', 'link_label' => 'Mehr', 'link' => '/erweitern'], ['icon' => 'article', 'title' => 'TipTap', 'text' => 'Derselbe Text-Editor auf der Website, im Backend und in YForm.', 'link_label' => '', 'link' => '']]]],
@@ -1251,7 +1251,7 @@ php bin/console migrate']]]],
                     'title' => 'Ein Projekt mit fluid', 'text' => 'Bearbeiten direkt auf der Website: fluid einbinden, Demo anlegen, eigene Blöcke bauen.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>fluid ist ein AddOn für REDAXO 6 und noch nicht auf Packagist. Composer holt es – wie YForm 6 – direkt von GitHub. YForm ist optional; ohne fehlen nur Formulare, Datenlisten und das Postfach.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>REDAXO REDAXO fluid ist ein AddOn für REDAXO 6 und liegt auf Packagist (Beta). YForm 6 holt Composer noch direkt von GitHub. YForm ist optional; ohne fehlen nur Formulare, Datenlisten und das Postfach.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'fluid einbinden', 'intro' => '', 'note' => '',
                     'items' => [
                         $c('frequire', 'Terminal', 'bash'),
@@ -1873,6 +1873,9 @@ Auch für Projekte ohne fluid',
             ],
         ],
 
+        // ------------------------------------------------------------------ Erste Schritte, Handbuch, Tutorials (demo/manual)
+        ...(require __DIR__ . '/manual.php')['pages'],
+
         // ------------------------------------------------------------------ REDAXO 6 (overview with subpages)
         [
             'slug' => 'redaxo-6', 'title' => 'REDAXO 6', 'menu' => true,
@@ -2305,7 +2308,7 @@ php bin/console migrate']]]],
             'slug' => 'addon-fluid', 'title' => 'fluid (Kern)', 'menu' => true, 'parent' => 'klxm-addons',
             'blocks' => [
                 ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/fluid', 'title' => 'fluid', 'text' => 'Bearbeiten direkt auf der Website: Texte, Elemente, Layout und Design dort, wo Besucher die Seite sehen.']],
-                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fluid kann', 'text' => '<p>fluid ist der Kern: Texte, Elemente und Layout werden direkt auf der Website bearbeitet, über eine Leiste oben auf der Seite. Unter der Haube bleibt alles REDAXO – jedes Element ist ein Slice mit Arbeitsversion, Rechten und Historie des Cores. Eigene Module und Templates bleiben erhalten; eigene Elemente sind Module mit Feld-Attributen.</p>', 'list' => 'Texte direkt auf der Seite ändern, mit schwebender Leiste (TipTap)
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fluid kann', 'text' => '<p>REDAXO REDAXO fluid ist der Kern: Texte, Elemente und Layout werden direkt auf der Website bearbeitet, über eine Leiste oben auf der Seite. Unter der Haube bleibt alles REDAXO – jedes Element ist ein Slice mit Arbeitsversion, Rechten und Historie des Cores. Eigene Module und Templates bleiben erhalten; eigene Elemente sind Module mit Feld-Attributen.</p>', 'list' => 'Texte direkt auf der Seite ändern, mit schwebender Leiste (TipTap)
 Elemente einfügen, verschieben, verdoppeln, online/offline schalten
 Entwurf und Veröffentlichen, Versionen mit Vorschau, Vergleich und Wiederherstellen
 Seitenbaum, neue Seiten aus Vorlagen, Adressen und SEO über yrewrite

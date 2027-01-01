@@ -29,7 +29,7 @@ final class RestructureCommand extends AbstractCommand
 
     /** order per level: parent title => list of titles */
     private const array ORDER = [
-        '' => ['fluid', 'plus', 'REDAXO 6', 'News'],
+        '' => ['fluid', 'plus', 'Erste Schritte', 'Handbuch', 'Tutorials', 'REDAXO 6', 'KLXM AddOns', 'News'],
         'fluid' => ['Bearbeiten', 'Native Module', 'fluid-Projekt', 'Eigenes Kit', 'Erweitern'],
         'plus' => ['Elemente', 'Abschnitte & Spalten', 'Diagramme', 'Video', 'Adressen', 'Daten'],
         'Daten' => ['Presse', 'Projekte'],
@@ -78,7 +78,7 @@ final class RestructureCommand extends AbstractCommand
                 $io->note($title . ' offline');
             }
         }
-        $io->success('Menu: fluid · plus · REDAXO 6 · News.');
+        $io->success('Menu: ' . implode(' · ', self::ORDER['']) . '.');
 
         return self::SUCCESS;
     }

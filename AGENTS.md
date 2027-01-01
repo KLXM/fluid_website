@@ -3,6 +3,7 @@
 Inhalte der Website fluid.klxm.de. Ein Website-Projekt, kein Baustein für andere.
 
 - `demo/pages.php` (deutsch) und `demo/pages.en.php` (deutsch → englisch) – beide gleich halten.
+- `demo/manual.php` baut Erste Schritte, Handbuch und Tutorials aus `demo/manual/handbuch.php`, `tutorials.php` und den `.en.php`-Fassungen (gleiche Reihenfolge, englisch wird nach Position zugeordnet). Seitentitel müssen eindeutig sein.
 - `demo/media/` – Bilder, Videos, Untertitel; Titel und Alternativtexte in `src/WebsiteDemo.php` (`MEDIA_TEXTS`).
 - `src/WebsiteDemo.php` – `#[AsFluidDemo('website')]`; Befehle in README.de.md.
 - Verlangt fluid plus (Elemente); optional YForm, klxm/maps, klxm/pdf, klxm/data_picker (Orte-Beispiel).
