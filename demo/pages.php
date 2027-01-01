@@ -1,6 +1,6 @@
 <?php
 
-use Klxm\FluidDemo\FluidVersion;
+use Klxm\FluidWebsite\FluidVersion;
 use Redaxo\Core\Filesystem\Path;
 
 /*
@@ -1692,7 +1692,7 @@ php bin/console migrate']]]],
                         'style' => 'positron', 'theme' => '', 'route' => false, 'fullscreen' => true]]],
                 ]],
                 ['type' => 'map', 'tunes' => ['background' => 'muted'], 'data' => ['eyebrow' => 'Kartenprofil mit Datenquelle', 'title' => 'Viele Orte: suchen, filtern, in der Nähe',
-                    'profile' => 'fluid_demo.places', 'display' => 'interactive',
+                    'profile' => 'fluid_website.places', 'display' => 'interactive',
                     'location' => 'custom', 'point' => '', 'label' => '', 'address' => '', 'zoom' => '13', 'height' => 'l',
                     'style' => 'liberty', 'theme' => 'auto', 'route' => false, 'fullscreen' => true]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Orte aus einer Tabelle', 'intro' => '', 'meta' => '',
@@ -1705,11 +1705,11 @@ php bin/console migrate']]]],
                 ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Für alle, überall – auch offline', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
                     'text' => '<ul><li><strong>Als Bild:</strong> Mit der Darstellung „Bild“ zeichnet der Server die Karte als SVG – ohne JavaScript, schnell geladen, scharf beim Drucken und hell oder dunkel nach dem Farbschema des Geräts.</li><li><strong>Barrierefrei:</strong> Die Orte sind mit der Tastatur erreichbar (Tab, Pfeiltasten, Enter, Esc), Such- und Filterergebnisse werden angesagt, und jede Karte mit Orten bringt eine Textfassung für Screenreader mit.</li><li><strong>Export:</strong> „Karte als Bild speichern“ legt ein PNG mit Quellenangabe ab – praktisch für Präsentationen.</li><li><strong>Offline-Karten:</strong> Mit einer PMTiles-Datei kommen Kacheln, Schriften und Symbole komplett vom eigenen Server. Den Ausschnitt erstellt ein Assistent im Backend – Ort suchen, Zoomstufen wählen, herunterladen.</li><li><strong>Formen:</strong> Das Ortsfeld zeichnet auch Flächen, Linien und Kreise – etwa ein Liefergebiet. Ob eine Adresse darin liegt, prüft maps auf dem Server.</li></ul>']],
-                // PDF demo only with klxm/pdf (endpoint of fluid_demo)
-                ...(class_exists(Klxm\FluidDemo\Places\DirectionsPdf::class) && Klxm\FluidDemo\Places\DirectionsPdf::available() ? [
+                // PDF demo only with klxm/pdf (endpoint of fluid_website)
+                ...(class_exists(Klxm\FluidWebsite\Places\DirectionsPdf::class) && Klxm\FluidWebsite\Places\DirectionsPdf::available() ? [
                     ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'maps + pdf', 'title' => 'Karten im PDF', 'intro' => '', 'meta' => '',
                         'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                        'text' => '<p>Dieselben SVG-Karten landen auch im PDF: Das AddOn pdf setzt sie mit dompdf scharf in das Dokument, ohne Kartendienst. Das Beispiel zeigt eine Anfahrt zum Dom und die fünf nächsten Orte aus der Tabelle.</p><p><a href="/index.php?rex-api-call=fluid_demo_pdf&amp;lang=de">Als PDF herunterladen</a> · <a href="https://github.com/KLXM/pdf">pdf auf GitHub</a></p>']],
+                        'text' => '<p>Dieselben SVG-Karten landen auch im PDF: Das AddOn pdf setzt sie mit dompdf scharf in das Dokument, ohne Kartendienst. Das Beispiel zeigt eine Anfahrt zum Dom und die fünf nächsten Orte aus der Tabelle.</p><p><a href="/index.php?rex-api-call=fluid_website_pdf&amp;lang=de">Als PDF herunterladen</a> · <a href="https://github.com/KLXM/pdf">pdf auf GitHub</a></p>']],
                 ] : []),
                 ['type' => 'code', 'tunes' => ['background' => 'muted'], 'data' => ['eyebrow' => 'Für Entwickler', 'title' => 'maps in eigenen Modulen und AddOns', 'intro' => 'Dieselben Karten gibt es auch ohne fluid: als Tag im Template, in PHP und als Feld für Module und YForm.', 'note' => 'Mehr im README von maps, dazu eine Spielwiese im Backend unter „Karten“.', 'items' => [
                     ['file' => 'Template', 'lang' => 'html', 'code' => '<vectormap lat="51.43" lng="6.77" zoom="14" marker-list></vectormap>'],

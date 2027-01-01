@@ -3,3 +3,6 @@
 .DS_Store
 /.phpunit.cache/
 /.php-cs-fixer.cache
+/tools/video/out/
+/tools/video/.work/
+/tools/video/node_modules/

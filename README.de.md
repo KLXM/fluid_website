@@ -12,6 +12,13 @@ Beispiel-Kit [fluid_kit_bulma](https://github.com/KLXM/fluid_kit_bulma).
 
 - `demo/pages.php` – alle Seiten (deutsch), `demo/pages.en.php` – englische Texte (deutsch → englisch)
 - `demo/media/` – Bilder, Videos, Untertitel; Titel und Alternativtexte in `src/WebsiteDemo.php`
+- `src/Places/` – Beispiel für maps: Tabelle „Orte (Beispiel)“ (`rex_yf_place`, mit YForm), Datenquellen
+  `fluid_website_places`/`_en`, Profil `fluid_website.places`, PDF „Anfahrt“ (Endpunkt `fluid_website_pdf`, mit klxm/pdf)
+- `src/Picks/` – Element „Ausgewählte Orte“ (mit klxm/data_picker)
+- `src/FluidVersion.php` – Platzhalter `{fluid-version}` in der Ausgabe
+- `assets/brand/` – Wortmarken und Icons (OFL-Lizenzen der Schriften), `tools/` – Wortmarken (`wordmark.py`) und
+  Trailer (`video/trailer.mjs`, Playwright + ffmpeg; Zugang nur über `SITE`, `LOGIN_USER`, `LOGIN_PASS`)
+- `docs/website-konzept.md` – Konzept der Website
 
 ## Anlegen und aktualisieren
 
@@ -19,6 +26,9 @@ Beispiel-Kit [fluid_kit_bulma](https://github.com/KLXM/fluid_kit_bulma).
 php bin/console fluid:demo --set=website --media --design=redaxo   # leere Installation
 php bin/console fluid:demo --set=website --page=start,plus --update # Seiten neu füllen
 php bin/console fluid:demo --set=website --lang=en --page=start      # englische Fassung
+php bin/console fluid-website:places                                  # Beispielorte für maps (--reset)
+php bin/console fluid-website:brand                                   # Auftritt: Kit, Wortmarke, Favicon (--keep-design, --plus)
+php bin/console fluid-website:restructure                             # Menü umordnen (idempotent)
 ```
 
 ## Herkunft der Medien

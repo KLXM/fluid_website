@@ -4,6 +4,8 @@ namespace Klxm\FluidWebsite;
 
 use Klxm\Fluid\Extension\AsFluidDemo;
 
+use function dirname;
+
 /**
  * Content of fluid.klxm.de for `bin/console fluid:demo --set=website` (pages, English texts, images).
  */
