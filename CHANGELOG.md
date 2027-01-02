@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.1 – 2027-01-02
 
 - Neu: **Erste Schritte** (Schritt für Schritt mit fluid starter), **Handbuch** mit 21 Kapiteln in fünf Gruppen und **Tutorials** in drei Lernpfaden – deutsch und englisch, erzeugt aus `demo/manual.php` mit den Texten in `demo/manual/`.
 - Menü: fluid · plus · Erste Schritte · Handbuch · Tutorials · REDAXO 6 · KLXM AddOns · News.
